@@ -1,11 +1,11 @@
-FROM oven/bun:1.4.2 AS deps
+FROM oven/bun:1.4.5 AS deps
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-FROM oven/bun:1.4.2 AS builder
+FROM oven/bun:1.4.5 AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
@@ -20,7 +20,7 @@ RUN bun run build
 # Runner uses a glibc base (Debian slim) instead of Alpine/musl because the
 # Oracle Instant Client (required by node-oracledb thick mode for Oracle 11g)
 # is not supported on musl.
-FROM node:22-bookworm-slim AS runner
+FROM node:26-bookworm-slim AS runner
 WORKDIR /app
 
 # DEPLOYMENT_VERSION must match the value used at build time. Declare the ARG before the ENV that reads it.
