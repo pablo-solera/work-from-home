@@ -56,4 +56,4 @@ END $$;
 --> statement-breakpoint
 CREATE UNIQUE INDEX IF NOT EXISTS "wfh_change_request_dates_request_date_idx" ON "wfh_change_request_dates" USING btree ("request_id","requested_date");
 --> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "wfh_change_requests_requester_status_idx" ON "wfh_change_requests" USING btree ("requester_id","status");
+-- wfh_change_requests_requester_status_idx was dropped in 0026: (requester_id, status_created) covers it.

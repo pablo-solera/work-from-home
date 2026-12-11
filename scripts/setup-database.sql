@@ -156,12 +156,10 @@ BEGIN
 END
 $$;
 
-CREATE INDEX IF NOT EXISTS wfh_change_requests_requester_status_idx
-  ON wfh_change_requests (requester_id, status);
+-- wfh_change_requests_requester_status_idx and _coordinator_status_idx were dropped in 0026:
+-- the *_status_created_idx indexes cover them.
 CREATE INDEX IF NOT EXISTS wfh_change_requests_requester_created_idx
   ON wfh_change_requests (requester_id, created_at, id);
-CREATE INDEX IF NOT EXISTS wfh_change_requests_coordinator_status_idx
-  ON wfh_change_requests (coordinator_id, status);
 CREATE INDEX IF NOT EXISTS wfh_change_requests_coordinator_created_idx
   ON wfh_change_requests (coordinator_id, created_at, id);
 CREATE INDEX IF NOT EXISTS wfh_change_requests_kind_status_created_idx
@@ -203,8 +201,7 @@ $$;
 
 CREATE UNIQUE INDEX IF NOT EXISTS wfh_change_request_dates_request_date_idx
   ON wfh_change_request_dates (request_id, requested_date);
-CREATE INDEX IF NOT EXISTS wfh_change_request_dates_active_date_idx
-  ON wfh_change_request_dates (requested_date);
+-- wfh_change_request_dates_active_date_idx was dropped in 0026: wfh_change_request_dates_pending_date_idx covers it.
 
 CREATE OR REPLACE FUNCTION notify_wfh_request_changed()
 RETURNS trigger

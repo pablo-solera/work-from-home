@@ -72,10 +72,8 @@ export const wfhChangeRequests = pgTable("wfh_change_requests", {
   adminAcknowledgedAt: timestamp("admin_acknowledged_at", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
-  index("wfh_change_requests_requester_status_idx").on(table.requesterId, table.status),
   index("wfh_change_requests_requester_status_created_idx").on(table.requesterId, table.status, table.createdAt, table.id),
   index("wfh_change_requests_requester_created_idx").on(table.requesterId, table.createdAt, table.id),
-  index("wfh_change_requests_coordinator_status_idx").on(table.coordinatorId, table.status),
   index("wfh_change_requests_coordinator_status_created_idx").on(table.coordinatorId, table.status, table.createdAt, table.id),
   index("wfh_change_requests_coordinator_created_idx").on(table.coordinatorId, table.createdAt, table.id),
   index("wfh_change_requests_kind_status_created_idx").on(table.kind, table.status, table.createdAt, table.id),
@@ -83,6 +81,7 @@ export const wfhChangeRequests = pgTable("wfh_change_requests", {
   index("wfh_change_requests_admin_notification_idx").on(table.adminNotifiedAt, table.adminAcknowledgedAt),
   index("wfh_change_requests_admin_substitution_feed_idx").on(table.createdAt, table.id).where(sql`${table.kind} = 'substitution' AND ${table.adminNotifiedAt} IS NOT NULL`),
   index("wfh_change_requests_updated_at_idx").on(table.updatedAt.desc()),
+  index("wfh_change_requests_decided_by_idx").on(table.decidedById).where(sql`${table.decidedById} IS NOT NULL`),
   index("wfh_change_requests_pending_additional_idx").on(table.coordinatorId).where(sql`${table.kind} = 'additional' AND ${table.status} = 'pending'`),
   index("wfh_change_requests_admin_unread_substitution_idx").on(table.adminNotifiedAt).where(sql`${table.kind} = 'substitution' AND ${table.adminNotifiedAt} IS NOT NULL AND ${table.adminAcknowledgedAt} IS NULL`),
   index("wfh_change_requests_coordinator_unread_idx").on(table.coordinatorId).where(sql`${table.kind} IN ('substitution', 'removal') AND ${table.coordinatorNotifiedAt} IS NOT NULL AND ${table.coordinatorAcknowledgedAt} IS NULL`),
@@ -100,8 +99,9 @@ export const wfhChangeRequestDates = pgTable(
   },
   (table) => [
     uniqueIndex("wfh_change_request_dates_request_date_idx").on(table.requestId, table.requestedDate),
-    index("wfh_change_request_dates_active_date_idx").on(table.requestedDate),
+    index("wfh_change_request_dates_cancelled_at_idx").on(table.cancelledAt.desc()).where(sql`${table.cancelledAt} IS NOT NULL`),
     index("wfh_change_request_dates_cancelled_idx").on(table.requestId, table.cancelledAt).where(sql`${table.cancelledAt} IS NOT NULL`),
+    index("wfh_change_request_dates_cancelled_by_idx").on(table.cancelledById).where(sql`${table.cancelledById} IS NOT NULL`),
     index("wfh_change_request_dates_pending_date_idx").on(table.requestedDate, table.requestId).where(sql`${table.cancelledAt} IS NULL`),
   ],
 );

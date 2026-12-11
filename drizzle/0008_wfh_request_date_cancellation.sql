@@ -14,4 +14,4 @@ EXCEPTION
   WHEN duplicate_object THEN null;
 END $$;
 --> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "wfh_change_request_dates_active_date_idx" ON "wfh_change_request_dates" USING btree ("requested_date");
+-- wfh_change_request_dates_active_date_idx was dropped in 0026: wfh_change_request_dates_pending_date_idx covers every query.
