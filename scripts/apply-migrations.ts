@@ -10,7 +10,6 @@ function runSqlFile(file: string) {
     const child = spawn("docker", composeArgs, {
       env: process.env,
       stdio: ["pipe", "inherit", "inherit"],
-      shell: process.platform === "win32",
     });
     child.on("error", reject);
     child.on("exit", (code) => resolve(code ?? 1));
