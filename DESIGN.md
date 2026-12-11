@@ -27,7 +27,7 @@ El mapa sección → clases está en `components/admin/day-section-styles.ts`.
 
 ## Tipografía
 
-Geist (sans) y Geist Mono, cargadas con `next/font` y conectadas en `@theme inline`. Títulos de página `text-2xl sm:text-3xl font-semibold tracking-tight text-balance`. Texto base `text-sm`; inputs `text-base` en móvil para evitar el zoom de iOS. Cifras con `tabular-nums`. No se usan *eyebrows* sobre los títulos.
+Geist (sans), cargada con `next/font/google` en `app/layout.tsx` y conectada en `@theme inline`. La mono es la del sistema (`ui-monospace`, `SFMono-Regular`, `Menlo`, `Consolas`). Títulos de página `text-2xl sm:text-3xl font-semibold tracking-tight text-balance`. Texto base `text-sm`; inputs `text-base` en móvil para evitar el zoom de iOS. Cifras con `tabular-nums`. No se usan *eyebrows* sobre los títulos.
 
 ## Componentes base (`components/common/`)
 
